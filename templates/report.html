@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ symbol }} - Report</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .section-header { background: #343a40; color: white; padding: 10px; margin-top: 30px; border-radius: 5px; }
+        .table-wrapper { height: 400px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 5px; margin-bottom: 2rem; }
+    </style>
+</head>
+<body class="container py-5">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1>Analysis Report: <span class="text-primary">{{ symbol }}</span></h1>
+        <a href="/" class="btn btn-outline-secondary">New Search</a>
+    </div>
+
+    <h3 class="section-header">Annual Balance Sheet</h3>
+    <div class="table-responsive table-wrapper">
+        {{ balance_sheet | safe }}
+    </div>
+
+    <h3 class="section-header">Weekly Historical Data (1 Year)</h3>
+    <div class="table-responsive table-wrapper">
+        {{ history | safe }}
+    </div>
+
+    <footer class="text-center text-muted mt-5">
+    </footer>
+</body>
+</html>
